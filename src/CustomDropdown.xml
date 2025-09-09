@@ -8,14 +8,14 @@
     <icon/>
     <properties>
         <propertyGroup caption="General">
-            <property key="contextObjId" type="attribute" >
+            <property key="contextObjId" type="attribute" required="true" >
                 <caption>Context object id</caption>
                 <description>Id attribute of the context object.</description>
                 <attributeTypes>
                     <attributeType name="String"/>
                 </attributeTypes>
             </property>
-            <property key="contextObjLabel" type="attribute" >
+            <property key="contextObjLabel" type="attribute" required="true" >
                 <caption>Context object label</caption>
                 <description>Label attribute of the context object.</description>
                 <attributeTypes>

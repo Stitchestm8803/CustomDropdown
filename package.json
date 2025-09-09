@@ -22,7 +22,8 @@
         "test:e2e": "pluggable-widgets-tools test:e2e --url \"https://badge.mxapps.io\"",
         "test:e2e:dev": "pluggable-widgets-tools test:e2e --debug",
         "prerelease": "npm run lint",
-        "release": "pluggable-widgets-tools release:web"
+        "release": "pluggable-widgets-tools release:web",
+        "postinstall": "patch-package"
     },
     "license": "Apache-2.0",
     "devDependencies": {
@@ -42,6 +43,9 @@
         "@types/react-test-renderer": "~16.9.0"
     },
     "dependencies": {
+        "@rollup/plugin-typescript": "^12.1.4",
+        "patch-package": "^8.0.0",
+        "postinstall-postinstall": "^2.1.0",
         "react-select": "4.3.1",
         "react-select-async-paginate": "^0.6.0"
     }

@@ -1,7 +1,7 @@
 /**
  * This file was generated from CustomDropdown.xml
  * WARNING: All changes made to this file will be overwritten
- * @author Mendix UI Content Team
+ * @author Mendix Widgets Framework Team
  */
 import { CSSProperties } from "react";
 import { ActionValue, EditableValue, ListValue, ListAttributeValue, ListExpressionValue } from "mendix";
@@ -45,7 +45,11 @@ export interface CustomDropdownContainerProps {
 }
 
 export interface CustomDropdownPreviewProps {
+    /**
+     * @deprecated Deprecated since version 9.18.0. Please use class property instead.
+     */
     className: string;
+    class: string;
     style: string;
     styleObject?: CSSProperties;
     readOnly: boolean;
@@ -53,13 +57,13 @@ export interface CustomDropdownPreviewProps {
     contextObjLabel: string;
     paginate: boolean;
     pageSize: number | null;
-    defaultValue: {} | { type: string } | null;
+    defaultValue: {} | { caption: string } | { type: string } | null;
     objIdDefaultValue: string;
     firstLabelDefaultValue: string;
     secondLabelDefaultValue: string;
     imgUrlDefaultValue: string;
     dynamicClassDefault: string;
-    options: {} | { type: string } | null;
+    options: {} | { caption: string } | { type: string } | null;
     objIdOptions: string;
     refreshOnContextChange: boolean;
     firstLabelOptions: string;

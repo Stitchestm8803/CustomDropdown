@@ -38,8 +38,13 @@ interface State {
     value: Option;
 }
 
-const CreatablePaginate = withAsyncPaginate(Creatable);
-const SelectPaginate = withAsyncPaginate(Select);
+import { Props } from "react-select";
+const CreatablePaginate = withAsyncPaginate(
+  Creatable as unknown as React.ComponentType<Props<any, boolean, any>>
+);
+const SelectPaginate = withAsyncPaginate(
+  Creatable as unknown as React.ComponentType<Props<any, boolean, any>>
+);
 
 export default class CustomDropdown extends Component<CustomDropdownContainerProps, State> {
     constructor(props: CustomDropdownContainerProps) {
@@ -177,14 +182,17 @@ export default class CustomDropdown extends Component<CustomDropdownContainerPro
         return { firstLabel, secondLabel, objId, imgUrl, dynamicClass };
     };
 
-    getAttributeValue = (attribute: ListAttributeValue<string>, obj: ObjectItem): string =>
+    getAttributeValue = (attribute: ListAttributeValue<string>, obj: ObjectItem): string => {
         // Accessing an attribute from the list item directly is deprecated since mx9,
         // but the get() function doesn't yet exist yet in mx8. Thats why we have this check,
         // to have the widget work in both versions.
-        attribute && ("get" in attribute ? attribute.get(obj).displayValue : attribute(obj).displayValue);
-
-    getListExpressionValue = (attribute: ListExpressionValue<string>, obj: ObjectItem): string =>
-        attribute && ("get" in attribute ? attribute.get(obj).value : attribute(obj).value);
+         if (!attribute || !obj) return "";
+            return attribute.get(obj)?.displayValue ?? "";
+        };
+    getListExpressionValue = (attribute: ListExpressionValue<string>, obj: ObjectItem): string =>{
+        if (!attribute || !obj) return "";
+            return attribute.get(obj)?.value ?? "";
+        };
 
     handleChange = (inputValue: any, actionMeta: any): void => {
         switch (actionMeta.action) {
